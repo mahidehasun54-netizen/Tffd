@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AT SMM ZONE | Ultimate Premium Deposit Gateway</title>
+    
+    <!-- External Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;500;800&family=Hind+Siliguri:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        /* 
+        ========================================
+        1. CSS VARIABLES & THEME DEFINITION
+        ========================================
+        */
+        :root {
+            --primary: #6366f1;
+            --primary-rgb: 99, 102, 241;
+            --secondary: #a855f7;
+            --accent: #00f2ff;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.7);
+            --border-glow: rgba(99, 102, 241, 0.3);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --bkash: #e2136e;
+            --nagad: #f15a22;
+            --rocket: #8c3494;
+            --upay: #ffbc00;
+            --font-main: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            --font-cyber: 'Orbitron', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* 
+        ========================================
+        2. RESET & BASE STYLES
+        ========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* 
+        ========================================
+        3. ANIMATED CYBER BACKGROUND
+        ========================================
+        */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+        }
+
+        .grid-lines {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+        }
+
+        .glow-sphere {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(var(--primary-rgb), 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            animation: floating 10s infinite alternate;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        /* 
+        ========================================
+        4. PREMIUM CARD WRAPPER
+        ========================================
+        */
+        .gateway-container {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                        inset 0 0 20px rgba(99, 102, 241, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Scanline */
+        .premium-card::after {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.05), transparent);
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% { top: -100%; }
+            100% { top: 100%; }
+        }
+
+        /* 
+        ========================================
+        5. BRANDING & HEADER
+        ========================================
+        */
+        .brand-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .logo-ripple {
+            position: absolute;
+            inset: -10px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: ripple 2s infinite;
+            opacity: 0;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .main-title {
+            font-family: var(--font-cyber);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        /* 
+        ========================================
+        6. STEPPER SYSTEM
+        ========================================
+        */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-circle {
+            width: 38px;
+            height: 38px;
+            background: #1e293b;
+            border: 2px solid var(--text-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .step-item.active .step-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            transform: scale(1.1);
+        }
+
+        .step-item.completed .step-circle {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .step-line-bg {
+            position: absolute;
+            top: 19px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #1e293b;
+            z-index: 1;
+        }
+
+        .step-line-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        /* 
+        ========================================
+        7. FORM ELEMENTS
+        ========================================
+        */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .label-text {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .cyber-input-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .cyber-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 20px 25px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .cyber-input:focus {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Payment Methods Grid */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .method-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+        }
+
+        .method-card.selected {
+            background: rgba(99, 102, 241, 0.1);
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.3);
+        }
+
+        .method-card img {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .method-card span {
+            display: block;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        /* 
+        ========================================
+        8. PAYMENT INSTRUCTIONS (BANGLA)
+        ========================================
+        */
+        .instruction-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 25px;
+            padding: 25px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .amount-display {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .amount-display p {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        .amount-display h3 {
+            font-size: 32px;
+            font-family: var(--font-cyber);
+            color: var(--accent);
+        }
+
+        .copy-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+
+        .copy-container:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .copy-container .num-val {
+            font-family: var(--font-cyber);
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .copy-badge {
+            background: var(--primary);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .bangla-steps {
+            text-align: left;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .step-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .step-icon {
+            width: 25px;
+            height: 25px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            font-family: 'Hind Siliguri';
+        }
+
+        .step-text b { color: #fff; }
+
+        /* 
+        ========================================
+        9. BUTTONS
+        ========================================
+        */
+        .btn-glow {
+            width: 100%;
+            padding: 20px;
+            border-radius: 20px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6);
+            background: var(--secondary);
+        }
+
+        .btn-glow:active { transform: scale(0.98); }
+
+        /* 
+        ========================================
+        10. TOAST & ALERTS
+        ========================================
+        */
+        #customToast {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            z-index: 9999;
+            transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #customToast.show { top: 30px; }
+
+        /* 
+        ========================================
+        11. LOADING ANIMATION
+        ========================================
+        */
+        .loader-overlay {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .cyber-spinner {
+            width: 70px;
+            height: 70px;
+            border: 3px solid transparent;
+            border-top-color: var(--primary);
+            border-bottom-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: relative;
+        }
+
+        .cyber-spinner::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 3px solid transparent;
+            border-left-color: #fff;
+            border-radius: 50%;
+            animation: spin 2s linear infinite reverse;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* 
+        ========================================
+        12. MOBILE OPTIMIZATIONS
+        ========================================
+        */
+        @media (max-width: 480px) {
+            .premium-card { padding: 30px 20px; border-radius: 30px; }
+            .main-title { font-size: 22px; }
+            .copy-container .num-val { font-size: 18px; }
+            .btn-glow { padding: 18px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="customToast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">কপি করা হয়েছে!</span>
+    </div>
+
+    <!-- Background Layers -->
+    <div class="cyber-bg">
+        <div class="grid-lines"></div>
+        <div class="glow-sphere" style="top: 10%; left: 10%;"></div>
+        <div class="glow-sphere" style="bottom: 10%; right: 10%; background: radial-gradient(circle, rgba(0, 242, 255, 0.1), transparent 70%);"></div>
+    </div>
+
+    <div class="gateway-container">
+        <div class="premium-card">
+            
+            <!-- Branding -->
+            <div class="brand-section">
+                <div class="logo-wrapper">
+                    <div class="logo-ripple"></div>
+                    <img src="https://repgyetdcodkynrbxocg.supabase.co/storage/v1/object/public/images/telegram-1775399741574-890e0b77.jpg" alt="Logo" class="logo-img">
+                </div>
+                <h1 class="main-title">AT SMM ZONE</h1>
+                <p style="color: var(--text-dim); font-size: 11px; margin-top: 5px; letter-spacing: 3px;">PREMIUM PAYMENT GATEWAY</p>
+            </div>
+
+            <!-- Stepper -->
+            <div class="stepper">
+                <div class="step-line-bg">
+                    <div class="step-line-progress" id="progressBar"></div>
+                </div>
+                <div class="step-item active" id="step1_mark">
+                    <div class="step-circle">1</div>
+                </div>
+                <div class="step-item" id="step2_mark">
+                    <div class="step-circle">2</div>
+                </div>
+                <div class="step-item" id="step3_mark">
+                    <div class="step-circle">3</div>
+                </div>
+                <div class="step-item" id="step4_mark">
+                    <div class="step-circle">4</div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: AMOUNT -->
+            <div class="form-section active" id="section1">
+                <label class="label-text">ডিপোজিট পরিমাণ লিখুন (BDT)</label>
+                <div class="cyber-input-wrapper">
+                    <input type="number" id="inputAmount" class="cyber-input" placeholder="0.00" inputmode="decimal">
+                    <i class="fas fa-money-bill-wave" style="position: absolute; right: 20px; top: 22px; color: var(--primary);"></i>
+                </div>
+                <button class="btn-glow" onclick="navStep(2)">
+                    এগিয়ে যান <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- SECTION 2: PAYMENT METHOD -->
+            <div class="form-section" id="section2">
+                <label class="label-text">পেমেন্ট মেথড সিলেক্ট করুন</label>
+                <div class="methods-grid">
+                    <div class="method-card" onclick="selectMethod('bkash', this)">
+                        <img src="https://repgyetdcodkynrbxocg.supabase.co/storage/v1/object/public/images/telegram-1775399019497-1f1b2f77.jpg" alt="bkash">
+                        <span>bKash</span>
+                    </div>
+                    <div class="method-card" onclick="selectMethod('nagad', this)">
+                        <img src="https://repgyetdcodkynrbxocg.supabase.co/storage/v1/object/public/images/telegram-1775398912422-76cf90ed.jpg" alt="nagad">
+                        <span>Nagad</span>
+                    </div>
+                    <div class="method-card" onclick="selectMethod('rocket', this)">
+                        <img src="https://repgyetdcodkynrbxocg.supabase.co/storage/v1/object/public/images/telegram-1775401636553-80302e06.jpg" alt="rocket">
+                        <span>Rocket</span>
+                    </div>
+                    <div class="method-card" onclick="selectMethod('upay', this)">
+                        <img src="https://repgyetdcodkynrbxocg.supabase.co/storage/v1/object/public/images/telegram-1775398747898-42c1dc46.jpg" alt="upay">
+                        <span>Upay</span>
+                    </div>
+                </div>
+                <button class="btn-glow" onclick="navStep(3)">
+                    পরবর্তী ধাপ <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- SECTION 3: INSTRUCTIONS & TRXID -->
+            <div class="form-section" id="section3">
+                <div class="instruction-box">
+                    <div class="amount-display">
+                        <p>আপনাকে পাঠাতে হবে</p>
+                        <h3><span id="finalAmt">0</span> BDT</h3>
+                    </div>
+
+                    <label class="label-text" style="color: #fff; text-align: center; display: block; margin-bottom: 10px;">নিচের নাম্বারটি কপি করুন</label>
+                    <div class="copy-container" onclick="copyNumber()">
+                        <span class="num-val" id="targetNumber">01XXXXXXXXX</span>
+                        <div class="copy-badge"><i class="fas fa-copy"></i> COPY</div>
+                    </div>
+
+                    <div class="bangla-steps">
+                        <div class="step-row">
+                            <div class="step-icon">১</div>
+                            <div class="step-text">নাম্বারটি কপি করে আপনার <b>পেমেন্ট অ্যাপে</b> যান।</div>
+                        </div>
+                        <div class="step-row">
+                            <div class="step-icon">২</div>
+                            <div class="step-text">অ্যাপ থেকে <b>Send Money (সেন্ড মানি)</b> অপশনটি ব্যবহার করুন।</div>
+                        </div>
+                        <div class="step-row">
+                            <div class="step-icon">৩</div>
+                            <div class="step-text">টাকা পাঠানোর পর যে <b>TrxID (ট্রানজেকশন আইডি)</b> পাবেন সেটি নিচের বক্সে দিন।</div>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="label-text">ট্রানজেকশন আইডি (TrxID)</label>
+                <div class="cyber-input-wrapper">
+                    <input type="text" id="inputTrx" class="cyber-input" placeholder="8NXXXXXXXX">
+                </div>
+
+                <button class="btn-glow" onclick="processPayment()">
+                    ভেরিফাই করুন <i class="fas fa-shield-check"></i>
+                </button>
+            </div>
+
+            <!-- SECTION 4: SUCCESS -->
+            <div class="form-section" id="section4">
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="width: 80px; height: 80px; background: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; box-shadow: 0 0 30px var(--success);">
+                        <i class="fas fa-check" style="font-size: 40px; color: #fff;"></i>
+                    </div>
+                    <h2 style="font-family: var(--font-cyber); margin-bottom: 15px;">অনুরোধ সফল!</h2>
+                    <p style="color: var(--text-dim); font-size: 14px; line-height: 1.8;">
+                        আপনার ডিপোজিট অনুরোধটি সফলভাবে গ্রহণ করা হয়েছে। আমাদের টিম ম্যানুয়ালি চেক করে আগামী <b>৫-১৫ মিনিটের</b> মধ্যে ব্যালেন্স এড করে দিবে।
+                    </p>
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; margin-top: 25px; border: 1px solid var(--success);">
+                        <p style="font-size: 12px; color: var(--text-dim);">অর্ডার আইডি: <b style="color: #fff;" id="orderId">#123456</b></p>
+                    </div>
+                    <button class="btn-glow" style="margin-top: 30px; background: #1e293b;" onclick="window.location.reload()">
+                        হোম পেজে ফিরে যান
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loader -->
+            <div class="loader-overlay" id="globalLoader">
+                <div class="cyber-spinner"></div>
+                <p style="margin-top: 20px; font-family: var(--font-cyber); font-size: 12px; letter-spacing: 2px; color: var(--accent);">AUTHENTICATING...</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Background Music/Sound Assets -->
+    <audio id="sndClick" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+    <audio id="sndSuccess" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+    <script>
+        /* 
+        ========================================
+        CORE LOGIC & CONFIGURATION
+        ========================================
+        */
+
+        const GATEWAY_CONFIG = {
+            botToken: '8732099288:AAEbIl4a11eRCdGPj-omPQxxA1S522ris3U',
+            chatId: '7121033863',
+            wallets: {
+                bkash: '01806280843',
+                nagad: '01836614491',
+                upay: '01586025774',
+                rocket: '01806280843'
+            }
+        };
+
+        let state = {
+            step: 1,
+            amount: 0,
+            method: '',
+            trx: ''
+        };
+
+        // Utility: Play Sound
+        function playSfx(type) {
+            const audio = document.getElementById(type === 'click' ? 'sndClick' : 'sndSuccess');
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+        }
+
+        // Utility: Toast Notification
+        function triggerToast(msg, isError = false) {
+            const toast = document.getElementById('customToast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.style.background = isError ? 'var(--danger)' : 'var(--success)';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Stepper Navigation
+        function navStep(target) {
+            // Validation Logic
+            if(target === 2) {
+                const val = document.getElementById('inputAmount').value;
+                if(!val || val < 10) {
+                    triggerToast("ন্যূনতম ১০ টাকা প্রয়োজন!", true);
+                    return;
+                }
+                state.amount = val;
+                document.getElementById('finalAmt').innerText = val;
+            }
+
+            if(target === 3 && !state.method) {
+                triggerToast("একটি পেমেন্ট মাধ্যম সিলেক্ট করুন!", true);
+                return;
+            }
+
+            playSfx('click');
+            state.step = target;
+            updateUI();
+        }
+
+        function updateUI() {
+            // Update Visibility
+            document.querySelectorAll('.form-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('section' + state.step).classList.add('active');
+
+            // Update Stepper Marks
+            for(let i=1; i<=4; i++) {
+                const mark = document.getElementById(`step${i}_mark`);
+                if(i < state.step) {
+                    mark.classList.add('completed');
+                    mark.classList.remove('active');
+                } else if(i === state.step) {
+                    mark.classList.add('active');
+                    mark.classList.remove('completed');
+                } else {
+                    mark.classList.remove('active', 'completed');
+                }
+            }
+
+            // Update Progress Bar
+            const progressWidth = ((state.step - 1) / 3) * 100;
+            document.getElementById('progressBar').style.width = progressWidth + '%';
+        }
+
+        // Method Selection
+        function selectMethod(m, element) {
+            playSfx('click');
+            state.method = m;
+            document.querySelectorAll('.method-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('targetNumber').innerText = GATEWAY_CONFIG.wallets[m];
+        }
+
+        // Advanced Copy Function
+        function copyNumber() {
+            const num = document.getElementById('targetNumber').innerText;
+            
+            // Modern Clipboard API
+            if(navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(num).then(() => {
+                    playSfx('success');
+                    triggerToast("নাম্বার কপি হয়েছে!");
+                });
+            } else {
+                // Fallback
+                const textArea = document.createElement("textarea");
+                textArea.value = num;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                playSfx('success');
+                triggerToast("নাম্বার কপি হয়েছে!");
+            }
+        }
+
+        // Final Submission
+        async function processPayment() {
+            const trxValue = document.getElementById('inputTrx').value.trim();
+            if(trxValue.length < 6) {
+                triggerToast("সঠিক TrxID প্রদান করুন!", true);
+                return;
+            }
+
+            state.trx = trxValue;
+
+            // Show Loader
+            document.getElementById('section3').style.display = 'none';
+            document.getElementById('globalLoader').style.display = 'flex';
+
+            const oId = Math.floor(100000 + Math.random() * 900000);
+            const uId = new URLSearchParams(window.location.search).get('userid') || 'User_Not_Found';
+
+            const telegramMsg = `
+🌟 *NEW PREMIUM DEPOSIT* 🌟
+━━━━━━━━━━━━━━━━━━━━
+🆔 *Order ID:* #${oId}
+👤 *User ID:* ${uId}
+💰 *Amount:* ${state.amount} BDT
+💳 *Method:* ${state.method.toUpperCase()}
+🔑 *TrxID:* \`${state.trx}\`
+━━━━━━━━━━━━━━━━━━━━
+🕒 *Time:* ${new Date().toLocaleString('bn-BD')}
+            `;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${GATEWAY_CONFIG.botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: GATEWAY_CONFIG.chatId,
+                        text: telegramMsg,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                if(response.ok) {
+                    setTimeout(() => {
+                        document.getElementById('globalLoader').style.display = 'none';
+                        document.getElementById('orderId').innerText = "#" + oId;
+                        navStep(4);
+                        playSfx('success');
+                    }, 2000);
+                } else {
+                    throw new Error("Failed");
+                }
+            } catch (err) {
+                document.getElementById('globalLoader').style.display = 'none';
+                document.getElementById('section3').style.display = 'block';
+                triggerToast("সার্ভার সমস্যা! আবার চেষ্টা করুন।", true);
+            }
+        }
+
+        // Extra: Prevent Inspect (Basic)
+        document.addEventListener('contextmenu', e => {
+            if (e.target.tagName !== 'INPUT') e.preventDefault();
+        });
+
+    </script>
+</body>
+</html>
